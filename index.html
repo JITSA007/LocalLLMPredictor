@@ -358,8 +358,9 @@
                                     {inputMode === 'device' && (
                                         <div className="space-y-6 animate-[fadeIn_0.3s_ease-in-out]">
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">Device Brand</label>
+                                                <label htmlFor="device-brand" className="block text-sm font-medium text-slate-300 mb-2">Device Brand</label>
                                                 <input 
+                                                    id="device-brand"
                                                     type="text" 
                                                     name="brand" 
                                                     value={deviceInfo.brand} 
@@ -369,8 +370,9 @@
                                                 />
                                             </div>
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">Model / Series Number</label>
+                                                <label htmlFor="device-model" className="block text-sm font-medium text-slate-300 mb-2">Model / Series Number</label>
                                                 <input 
+                                                    id="device-model"
                                                     type="text" 
                                                     name="model" 
                                                     value={deviceInfo.model} 
@@ -380,8 +382,9 @@
                                                 />
                                             </div>
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">Any Known Specs? <span className="text-slate-500 font-normal">(Optional)</span></label>
+                                                <label htmlFor="device-extra-specs" className="block text-sm font-medium text-slate-300 mb-2">Any Known Specs? <span className="text-slate-500 font-normal">(Optional)</span></label>
                                                 <input 
+                                                    id="device-extra-specs"
                                                     type="text" 
                                                     name="extraSpecs" 
                                                     value={deviceInfo.extraSpecs} 
@@ -398,8 +401,9 @@
                                         <div className="space-y-6 animate-[fadeIn_0.3s_ease-in-out]">
                                             {/* OS Input with Datalist */}
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">Operating System</label>
+                                                <label htmlFor="manual-os" className="block text-sm font-medium text-slate-300 mb-2">Operating System</label>
                                                 <input 
+                                                    id="manual-os"
                                                     type="text" 
                                                     list="os-options" 
                                                     name="os" 
@@ -421,8 +425,9 @@
 
                                             {/* CPU Input with Datalist */}
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">Processor (CPU)</label>
+                                                <label htmlFor="manual-cpu" className="block text-sm font-medium text-slate-300 mb-2">Processor (CPU)</label>
                                                 <input 
+                                                    id="manual-cpu"
                                                     type="text" 
                                                     list="cpu-options" 
                                                     name="cpu" 
@@ -451,8 +456,9 @@
 
                                             {/* RAM Input with Datalist */}
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">System Memory (RAM)</label>
+                                                <label htmlFor="manual-ram" className="block text-sm font-medium text-slate-300 mb-2">System Memory (RAM)</label>
                                                 <input 
+                                                    id="manual-ram"
                                                     type="text" 
                                                     list="ram-options" 
                                                     name="ram" 
@@ -478,8 +484,9 @@
 
                                             {/* GPU Input with Datalist */}
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-300 mb-2">Graphics Card (GPU)</label>
+                                                <label htmlFor="manual-gpu" className="block text-sm font-medium text-slate-300 mb-2">Graphics Card (GPU)</label>
                                                 <input 
+                                                    id="manual-gpu"
                                                     type="text" 
                                                     list="gpu-options" 
                                                     name="gpu" 
@@ -509,8 +516,9 @@
 
                                     {/* Purpose Selector (Applies to both modes) */}
                                     <div className="pt-6 border-t border-slate-700/50 mt-6">
-                                        <label className="block text-sm font-medium text-slate-300 mb-2">What is the Primary Purpose for this AI?</label>
+                                        <label htmlFor="ai-purpose" className="block text-sm font-medium text-slate-300 mb-2">What is the Primary Purpose for this AI?</label>
                                         <select 
+                                            id="ai-purpose"
                                             value={purpose} 
                                             onChange={(e) => setPurpose(e.target.value)} 
                                             className="w-full bg-slate-800/80 border border-slate-600 rounded-xl py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition shadow-inner"
@@ -524,7 +532,7 @@
                                     </div>
 
                                     <div className="pt-4 border-t border-slate-700/50 mt-6">
-                                        <label className="block text-sm font-medium text-slate-300 mb-2">
+                                        <label htmlFor="api-key" className="block text-sm font-medium text-slate-300 mb-2">
                                             Gemini API Key 
                                             <span className="text-brand-400 text-xs ml-2 font-normal px-2 py-0.5 bg-brand-400/10 rounded">Required for GitHub Pages</span>
                                         </label>
@@ -532,6 +540,7 @@
                                         <div className="flex space-x-3">
                                             <div className="relative flex-grow">
                                                 <input 
+                                                    id="api-key"
                                                     type="password" 
                                                     name="customApiKey" 
                                                     value={customApiKey} 
@@ -561,8 +570,9 @@
                                         {/* Dynamic Model Dropdown (Only shows if models were fetched successfully) */}
                                         {availableModels.length > 0 && (
                                             <div className="mt-4 p-4 bg-brand-500/10 border border-brand-500/20 rounded-xl animate-[fadeIn_0.3s_ease-in-out]">
-                                                <label className="block text-sm font-medium text-brand-400 mb-2">Select AI Model to use for Prediction</label>
+                                                <label htmlFor="ai-model-select" className="block text-sm font-medium text-brand-400 mb-2">Select AI Model to use for Prediction</label>
                                                 <select 
+                                                    id="ai-model-select"
                                                     value={selectedModel} 
                                                     onChange={(e) => setSelectedModel(e.target.value)} 
                                                     className="w-full bg-slate-900/80 border border-brand-500/30 rounded-lg py-2.5 px-3 text-white focus:outline-none focus:ring-1 focus:ring-brand-500 transition text-sm"
