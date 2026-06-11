@@ -1,0 +1,3 @@
+## 2026-06-11 - Add htmlFor to link labels with inputs
+**Learning:** Found multiple form inputs where the `<label>` elements did not have an `htmlFor` attribute matching the `<input>` `id` in this React-in-HTML setup. This prevents users from clicking labels to focus inputs and hurts screen reader accessibility.
+**Action:** Always verify that every `<label>` has an `htmlFor` (or `for` in plain HTML) linking to its corresponding input's `id`, especially in custom-built forms.
